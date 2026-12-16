@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-102759-F719-PartitionGraphIntoTwoHighChromaticInducedSubgraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d137a3f1d7aa11ccfa436396d561392c52819e1e49847e694bf0bec6daf5f7e4",
+      "source": {
+        "revision": "01e195d1c06196c96a53b0a67361ad223d75ae1c",
+        "path": "README.md",
+        "sha256": "7069a01413d5ce1752348d22fe3594e5073ba7905a3fedc3059e709aaeefdb7e",
+        "authors": [
+          "László Lovász"
+        ],
+        "locator": "Theory of Graphs, Proceedings of the Tihany Colloquium (1968), printed p. 361, Problem 2, the paragraph beginning “Lovász in trying to prove this made the following conjecture.”",
+        "prior_credit": "László Lovász proposed the general conjecture and Paul Erdős reported it in print. The standard name is the Erdős–Lovász Tihany conjecture. Brown and Jung obtained the case with both requested bounds equal to three. Balogh, Kostochka, Prince, and Stiebitz proved the result for quasi-line graphs and for graphs of independence number two. Song proved it under additional restrictions on induced cycles. Longbrake and Tariq proved additional cases with a clique of the smaller requested order, and established additional claw-free cases with smaller bound three."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it always possible to partition the vertex set of $G$ into $S \\subseteq V(G)$ and its complement $V(G)\\setminus S$ so that the following inequalities hold for the induced subgraphs?\n\n$$\\chi(G[S]) \\ge a,\\qquad \\chi(G[V(G)\\setminus S]) \\ge b$$",
+          "title": "Erdős–Lovász Tihany conjecture",
+          "value": "This target asks how a gap between the chromatic and clique numbers constrains vertex partitions. It fixes a single proposition for proving the two prescribed chromatic bounds or for exhibiting a finite counterexample to the general conjecture."
+        },
+        "zh": {
+          "statement": "能否总把图 $G$ 的顶点集划分为 $S \\subseteq V(G)$ 及其补集 $V(G)\\setminus S$，使两个诱导子图的染色数满足以下不等式？\n\n$$\\chi(G[S]) \\ge a,\\qquad \\chi(G[V(G)\\setminus S]) \\ge b$$",
+          "title": "埃尔德什–洛瓦兹蒂豪尼猜想",
+          "value": "该猜想研究染色数与团数之间的差距对顶点划分的约束。形式化目标同时固定两侧的染色数下界，可用于证明完整猜想，或用一个有限图反例否定它。"
+        }
+      }
+    }
+  }
 }
