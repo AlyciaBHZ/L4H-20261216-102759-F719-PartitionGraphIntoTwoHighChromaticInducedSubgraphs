@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d137a3f1d7aa11ccfa436396d561392c52819e1e49847e694bf0bec6daf5f7e4",
-      "source": {
-        "revision": "f5cf678d0d29086fdb0c71ed049e5d0874ca6483",
-        "path": "README.md",
-        "sha256": "28bd0f2532155dd6bf8c2ab4353ea797bfe4e85c65615e6420b22f0426068d67",
-        "authors": [
-          "László Lovász"
-        ],
-        "locator": "Theory of Graphs, Proceedings of the Tihany Colloquium (1968), printed p. 361, Problem 2, the paragraph beginning “Lovász in trying to prove this made the following conjecture.”",
-        "prior_credit": "László Lovász proposed the general conjecture and Paul Erdős reported it in print. The standard name is the Erdős–Lovász Tihany conjecture. Brown and Jung obtained the case with both requested bounds equal to three. Balogh, Kostochka, Prince, and Stiebitz proved the result for quasi-line graphs and for graphs of independence number two. Song proved it under additional restrictions on induced cycles. Longbrake and Tariq proved additional cases with a clique of the smaller requested order, and established additional claw-free cases with smaller bound three."
-      },
       "reading": {
         "en": {
           "statement": "Is it always possible to partition the vertex set of $G$ into $S \\subseteq V(G)$ and its complement $V(G)\\setminus S$ so that the following inequalities hold for the induced subgraphs?\n\n$$\\chi(G[S]) \\ge a,\\qquad \\chi(G[V(G)\\setminus S]) \\ge b$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什–洛瓦兹蒂豪尼猜想",
           "value": "该猜想研究染色数与团数之间的差距对顶点划分的约束。形式化目标同时固定两侧的染色数下界，可用于证明完整猜想，或用一个有限图反例否定它。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a、b 最小均为二，因此可用参数从 k 等于三开始。结论允许两侧恰好达到各自下界。各侧染色数至少为二，也保证两个顶点类都非空。",
+        "correspondence": {
+          "conclusion": "存在同一个顶点集 S，使 G 在 S 上诱导的图染色数至少为 a，在 S 的补集上诱导的图染色数至少为 b。两侧下界同时成立。",
+          "correspondence": "两个顶点类的划分给出第一类 S 和第二类 S 的补集。反过来，这两个集合给出覆盖全部顶点的互不相交的两类，Lean 用一个存在量词下的合取约束两侧。",
+          "definitions": "原文的 complete k-gon 是 k 个两两相邻的顶点。graph spanned by the vertices of a class 指在该类顶点上保留 G 的全部边所得的诱导子图。",
+          "hypotheses": "有限简单图采用 Fintype 和 SimpleGraph 表示。G 的染色数等于 k 且 G.CliqueFree k，分别对应 k 色和无 K_k。a、b 任取，且各大于一、和为 k+1。",
+          "reviewer": "site-review-Gi4TfeEbEjsOhftZJk_9dX3aWhwVodmkTArkeFLCq2M",
+          "scope": "审核对象是洛瓦兹一般分割猜想所在段落。问题 2 的开头另问临界图中的顶点不交奇圈，后文分别记载 a 等于三时的推论和 a 等于二时的特例。这些段落仅用于定位和理解一般命题。",
+          "source_statement": "印刷第 361 页问题 2 的对应段落以“Lovász in trying to prove this made the following conjecture”开头。原页写的是任取正整数 a > 1、b > 1，且 a + b = k + 1，两侧染色数分别至少为 a 和 b。扫描图像中两处下界均有等号。"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用有限类型、简单图、染色数、团禁条件、顶点集补集和诱导子图。此处的审核依据是源文图像与冻结文本的对应关系。",
+        "domains": "有限简单图顶点使用带 Fintype 的 Type，k、a、b 为自然数。正整数条件由 a、b 各大于一给出。比较染色数时将这些自然数嵌入 ENat。",
+        "evidence": {
+          "audit_sha256": "3271d5bbd068586488b7294c824f9d324ed83801ea699d154f51c64b9921c11f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a1c8508e0266df5862177b9868ac323ae335cc2c82c898c1dfe3ac302707e3e"
+        },
+        "nonvacuity": "五环染色数为三且无三团。取 k 等于三和 a、b 均为二满足所有假设。取一条边的两个端点为第一类，余下三个顶点诱导一条含边的路径，两侧染色数都等于二。",
+        "preparer": "site-publication-f5cf678d0d29086fdb0c71ed049e5d0874ca6483",
+        "reviewer": "site-review-Gi4TfeEbEjsOhftZJk_9dX3aWhwVodmkTArkeFLCq2M",
+        "source_sha256": "28bd0f2532155dd6bf8c2ab4353ea797bfe4e85c65615e6420b22f0426068d67",
+        "target_digest": "d137a3f1d7aa11ccfa436396d561392c52819e1e49847e694bf0bec6daf5f7e4"
+      },
+      "source": {
+        "authors": [
+          "László Lovász"
+        ],
+        "locator": "Theory of Graphs, Proceedings of the Tihany Colloquium (1968), printed p. 361, Problem 2, the paragraph beginning “Lovász in trying to prove this made the following conjecture.”",
+        "path": "README.md",
+        "prior_credit": "László Lovász proposed the general conjecture and Paul Erdős reported it in print. The standard name is the Erdős–Lovász Tihany conjecture. Brown and Jung obtained the case with both requested bounds equal to three. Balogh, Kostochka, Prince, and Stiebitz proved the result for quasi-line graphs and for graphs of independence number two. Song proved it under additional restrictions on induced cycles. Longbrake and Tariq proved additional cases with a clique of the smaller requested order, and established additional claw-free cases with smaller bound three.",
+        "revision": "f5cf678d0d29086fdb0c71ed049e5d0874ca6483",
+        "sha256": "28bd0f2532155dd6bf8c2ab4353ea797bfe4e85c65615e6420b22f0426068d67"
+      },
+      "state": "ready",
+      "target_digest": "d137a3f1d7aa11ccfa436396d561392c52819e1e49847e694bf0bec6daf5f7e4"
     }
   }
 }
