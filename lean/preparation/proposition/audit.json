@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空顶点类型仍在图的量化范围内。此时染色数为零，参数和条件排除该情形。",
+      "clause": "finite-simple-graph",
+      "conclusion": "两侧诱导图以同一个简单图 G 为母图，顶点类取自该图的有限顶点集。",
+      "definitions": "Fintype V 为顶点类型提供有限枚举。SimpleGraph V 表示边关系无向且无自环。",
+      "dependencies": "冻结文件从 Mathlib 引入 Fintype 和 SimpleGraph，量化子句直接使用这两个定义。",
+      "hypotheses": "有限性和简单性来自量化对象的类型。图不需要是连通图或染色临界图。",
+      "nonvacuity": "五环是满足该顶点域要求的有限简单图，也是 k 等于三时的合格输入。",
+      "quantifiers": "对每个有限顶点类型及其上的图作全称量化，符合一般猜想在该组合图论语境中的范围。",
+      "scope_and_credit": "有限简单图读法与第 361 页的经典染色、完全子图和奇圈语境一致。洛瓦兹的一般猜想由埃尔德什转述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰好 k 色与可用 k 色染色有区别。图的染色数低于 k 时等式前提不成立。",
+      "clause": "chromatic-number",
+      "conclusion": "两侧仍比较诱导图的染色数，整图染色数用来约束允许指定的两侧下界。",
+      "definitions": "染色数是正确顶点染色所需的最少颜色数。Mathlib 用 ENat 表示该量。",
+      "dependencies": "SimpleGraph.chromaticNumber 给出图的染色数，自然数 k 先嵌入 ENat 再作等式比较。",
+      "hypotheses": "G.chromaticNumber 等于 k 转为 ENat 后的值，表达原文的 k-chromatic。",
+      "nonvacuity": "五环不可二染色且可三染色，因此 k 等于三使等式前提成立。",
+      "quantifiers": "k 在确定图之后全称量化，等式前提只允许取该图的实际染色数。",
+      "scope_and_credit": "等式保留洛瓦兹原段的 k 色假设，与同页邻近问题的临界性条件各自独立。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "含有 k 团的图不满足输入条件。染色数为 k 时，更大的团也无法出现。",
+      "clause": "no-complete-k-subgraph",
+      "conclusion": "此禁团条件只约束输入图。存在结论所要求的是两侧诱导图的染色数下界。",
+      "definitions": "G.CliqueFree k 排除 k 个两两相邻的顶点，这正是原页的 complete k-gon。",
+      "dependencies": "Mathlib 的 SimpleGraph.CliqueFree 直接使用同一图和自然数顶点个数。",
+      "hypotheses": "在染色数恰为 k 的图上额外要求无 k 团，两个前提在 Lean 中分别出现。",
+      "nonvacuity": "五环没有任何三角形，所以在实际染色数为三时满足 CliqueFree 3。",
+      "quantifiers": "禁团大小使用同一个全称量化的 k，随整图染色数确定。",
+      "scope_and_credit": "原段明确使用 complete k-gon，对应完全子图。审核保留原文中的 k 与染色数的关联。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 和 b 的最小合格值为二，且没有要求二者不同或预先按大小排序。",
+      "clause": "integer-bounds",
+      "conclusion": "a 分配给 S 一侧，b 分配给补集一侧。存在的划分必须同时达到这两个指定值。",
+      "definitions": "a、b 和 k 均为自然数。严格大于一已经蕴含原文所说的正整数条件。",
+      "dependencies": "三项前提使用 Lean 自然数的严格次序、加法和等式，结论处再嵌入 ENat。",
+      "hypotheses": "两个严格下界 1 < a 和 1 < b 以及等式 a + b = k + 1 全部出现在冻结目标。",
+      "nonvacuity": "k 等于三、a 和 b 均等于二时，三项算术前提同时成立，五环满足图的前提。",
+      "quantifiers": "a 和 b 均在存在顶点类 S 之前全称量化，允许每一对合格的下界单独选取划分。",
+      "scope_and_credit": "原页写任意正整数 a 和 b。后文取 a 等于二或三讨论具体情形，一般段仍覆盖所有合格参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "虽然集合类型允许空集或全集，两侧染色数都至少为二，任何满足目标的见证均排除这两种取法。",
+      "clause": "complementary-induced-parts",
+      "conclusion": "S 和 S 的补集确定两个诱导子图，因而两条染色数要求适用于同一次划分。",
+      "definitions": "Set V 可以取任意顶点集合。Sᶜ 是在 V 中的集合补集。G.induce 保留两端均在指定集合的边。",
+      "dependencies": "使用 Mathlib 的 SimpleGraph.induce 和集合补集记号。两次 induce 调用共享同一个母图。",
+      "hypotheses": "划分适用于整图，原段仅要求图和参数的前提。两类由 S 与 S 的补集保证覆盖并互斥。",
+      "nonvacuity": "五环取相邻两点为 S 时，一侧是边，补集诱导三个顶点的路径，展示了两侧的构造。",
+      "quantifiers": "在全部图和参数的前提之后量化一个 S。第二类由该 S 唯一确定。",
+      "scope_and_credit": "原文两次说明子图由对应顶点类张成。双语冻结稿都保留了诱导和互补划分的含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "染色数恰好等于指定下界时允许通过。五环示例的两侧都取到了等号。",
+      "clause": "chromatic-lower-bounds",
+      "conclusion": "Lean 以 a ≤ 第一侧染色数及 b ≤ 第二侧染色数表达纸面上的两处大于或等于。",
+      "definitions": "a、b 先转为 ENat，再分别与 G.induce S 和 G.induce Sᶜ 的染色数比较。",
+      "dependencies": "诱导图上的 chromaticNumber 返回 ENat。自然数嵌入和非严格次序直接表达两个下界。",
+      "hypotheses": "两条下界使用此前已选的 a 和 b。前提中它们都大于一且和为 k+1。",
+      "nonvacuity": "取五环的一条边作为第一类得到染色数二，剩下路径的染色数也为二，两条不等式可以同时满足。",
+      "quantifiers": "同一存在量词内的合取要求对选定的 S 同时验证两条不等式。",
+      "scope_and_credit": "原页图像在两侧下界符号下方均有横线。双语题面各用两处 KaTeX 的大于或等于号。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a1c8508e0266df5862177b9868ac323ae335cc2c82c898c1dfe3ac302707e3e",
+  "repository": "lean4human/L4H-20261216-102759-F719-PartitionGraphIntoTwoHighChromaticInducedSubgraphs",
+  "reviewer_operation": "site-review-Gi4TfeEbEjsOhftZJk_9dX3aWhwVodmkTArkeFLCq2M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原件 Er68b-full.pdf 的 SHA-256 为 8a58070efe9b17b814581986873beb076f7baa2793c0005f37e4a38ea45320c5。PDF 第 1 页对应印刷第 361 页，问题 2 以 P. Erdős 署名。原页归功句为“Lovász in trying to prove this made the following conjecture”。紧随其后的句子指定 k 色且无 complete k-gon、任意正整数 a > 1 和 b > 1 以及 a + b = k + 1。下一句要求把全部顶点分成两类，按各自顶点张成的图的染色数分别至少为 a 和 b。这两句的假设和结论均在双语冻结稿与目标中，图采用该语境下的有限简单图。问题 2 开头的临界图奇圈提问另有自己的假设。后面的 a 等于三与 a 等于二的段落分别记录推论与特例。原引文定位至该段，作者登记为洛瓦兹，埃尔德什列为转述者。1968 为引文年份。主站登记图论、埃尔德什问题、论文和猜想。目录索引与后续论文引文用于记载名称、特例和有日期的研究状态，完整一般结论仍是本题的审核目标。管理详情与原请求的引文、标签及 Lean 字节一致。中英题面和假设共 27 处公式以 KaTeX 0.19.1 成功渲染。",
+  "source_digest": "28bd0f2532155dd6bf8c2ab4353ea797bfe4e85c65615e6420b22f0426068d67",
+  "target_id": "proposition"
+}
